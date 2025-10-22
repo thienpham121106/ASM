@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cửa Hàng Online</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1><a href="index.html">TechParts</a></h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Trang chủ</a></li>
+                <li><a href="register.html">Đăng Ký</a></li>
+                <li><a href="giohang.html">Giỏ Hàng</a></li> <!-- Thêm liên kết đến trang giỏ hàng -->
+                <li><a href="#" id="logout-button">Đăng Xuất</a></li>
+                <li>
+                    <a href="index.html">Sản Phẩm</a> <!-- Thẻ chính cho menu thả xuống -->
+                    <ul class="dropdown"> <!-- Menu thả xuống -->
+                        <li><a href="product1.html">Chuột Máy tính</a></li>
+                        <li><a href="product2.html">Bàn Phím</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <h2>Danh sách sản phẩm trong giỏ hàng</h2>
+        <ul id="cart-items"></ul>
+        <p id="total-price">Tổng giá: 0 VNĐ</p>
+        <button id="checkout-button">Thanh Toán</button>
+    </main>
+    <script src="cart.js"></script> <!-- Thêm tệp JavaScript cho giỏ hàng -->
+</body>
+<footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                
+                <div class="footer-column">
+                    <h4>Về TechParts</h4>
+                    <p>Chuyên cung cấp linh kiện máy tính, PC, laptop chính hãng. Uy tín - Chất lượng - Giá tốt.</p>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Liên kết nhanh</h4>
+                    <ul>
+                        <li><a href="#">Trang chủ</a></li>
+                        <li><a href="#">Sản phẩm</a></li>
+                        <li><a href="#">Giới thiệu</a></li>
+                        <li><a href="#">Chính sách bảo hành</a></li>
+                        <li><a href="#">Điều khoản dịch vụ</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Thông tin liên hệ</h4>
+                    <ul>
+                        <li>Email: support@techparts.com</li>
+                        <li>Hotline: 1900 1234</li>
+                        <li>Địa chỉ: 123, đường ABC, Q.1, TP.HCM</li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Kết nối với chúng tôi</h4>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                        <a href="#" aria-label="Tiktok"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                    
+                    <h4 class="newsletter-title">Đăng ký nhận tin</h4>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Email của bạn" required>
+                        <button type="submit">Gửi</button>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <div class="container">
+                <p>&copy; 2025 TechParts. Mọi quyền được bảo lưu.</p>
+            </div>
+        </div>
+    </footer>
+</html>

@@ -1,0 +1,97 @@
+{
+  "users": [
+    {
+      "username": "thiendeptrai",
+      "email": "admin@susushop.com",
+      "role": "Admin",
+      "id": "1"
+    },
+    {
+      "username": "coxuan",
+      "email": "xuanxinhxan@gmail.com",
+      "role": "VIP",
+      "id": "2"
+    },
+    {
+      "id": "3",
+      "username": "khachhang_b",
+      "email": "tranvanb@gmail.com",
+      "role": "Customer"
+    },
+    {
+      "id": "e13b",
+      "username": "thiendeptrai",
+      "email": "hehethien7@gmail.com",
+      "password": "1211",
+      "role": "Customer"
+    }
+  ],
+  "orders": [
+    {
+      "id": 1001,
+      "userId": 2,
+      "date": "2025-10-21T14:30:00Z",
+      "total": 65980000,
+      "status": "Completed",
+      "items": [
+        {
+          "id": 1,
+          "name": "GeForce RTX 5080",
+          "price": 32990000,
+          "quantity": 1
+        },
+        {
+          "id": 2,
+          "name": "RTX 4090",
+          "price": 32990000,
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": 1002,
+      "userId": 3,
+      "date": "2025-10-22T09:15:00Z",
+      "total": 9380000,
+      "status": "Pending",
+      "items": [
+        {
+          "id": 4,
+          "name": "RTX RTX 3050",
+          "price": 4690000,
+          "quantity": 2
+        }
+      ]
+    },
+    {
+      "id": 1003,
+      "userId": 2,
+      "date": "2025-10-20T11:05:00Z",
+      "total": 29800000,
+      "status": "Cancelled",
+      "items": [
+        {
+          "id": 3,
+          "name": "RTX 4080Super",
+          "price": 29800000,
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": 1004,
+      "userId": 3,
+      "date": "2025-10-22T10:00:00Z",
+      "total": 31000000,
+      "status": "Processing",
+      "items": [
+        {
+          "id": 5,
+          "name": "RTX 4080ti",
+          "price": 31000000,
+          "quantity": 1
+        }
+      ]
+    }
+  ]
+}

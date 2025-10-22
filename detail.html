@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Chi tiết sản phẩm</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0; padding: 0;
+      background: #f8f8f8;
+    }
+    .container {
+      width: 80%;
+      margin: 50px auto;
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      padding: 20px;
+      display: flex;
+      gap: 30px;
+      align-items: flex-start;
+    }
+    .container img {
+      width: 300px;
+      border-radius: 10px;
+    }
+    .details {
+      flex: 1;
+    }
+    .details h1 {
+      margin-bottom: 10px;
+      color: #333;
+    }
+    .price {
+      font-size: 1.4em;
+      color: #d32f2f;
+      margin: 10px 0;
+    }
+    .rating {
+      color: #fbc02d;
+      margin: 10px 0;
+    }
+    .btn {
+      padding: 10px 20px;
+      background: #1976d2;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-right: 10px;
+    }
+    .btn:hover {
+      background: #1565c0;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <img id="product-image" src="" alt="Sản phẩm">
+    <div class="details">
+      <h1 id="product-name"></h1>
+      <p class="price" id="product-price"></p>
+      <p id="product-description"></p>
+      <p class="rating" id="product-rating"></p>
+      <button class="btn" id="add-to-cart-btn">Thêm vào giỏ</button>
+      <button class="btn" onclick="window.location.href='index.html'">Quay lại</button>
+    </div>
+  </div>
+
+  <script>
+    // Lấy sản phẩm từ localStorage
+    const product = JSON.parse(localStorage.getItem('selectedProduct'));
+
+    if (product) {
+      document.getElementById('product-image').src = product.image;
+      document.getElementById('product-name').textContent = product.name;
+      document.getElementById('product-price').textContent = product.price.toLocaleString() + ' VNĐ';
+      document.getElementById('product-description').textContent = product.description;
+      document.getElementById('product-rating').textContent = `Đánh giá: ${product.rating} ★`;
+    } else {
+      document.body.innerHTML = '<h2 style="text-align:center; margin-top:50px;">Không tìm thấy sản phẩm!</h2>';
+    }
+
+    // Nút thêm vào giỏ
+    document.getElementById('add-to-cart-btn').addEventListener('click', () => {
+      let users = JSON.parse(localStorage.getItem('users')) || [];
+      if (users.length === 0) {
+        alert('Bạn cần đăng nhập để thêm sản phẩm vào giỏ hàng!');
+        return;
+      }
+
+      let cart = JSON.parse(localStorage.getItem('cart')) || [];
+      cart.push(product);
+      localStorage.setItem('cart', JSON.stringify(cart));
+
+      alert(`${product.name} đã được thêm vào giỏ hàng!`);
+    });
+  </script>
+</body>
+</html>

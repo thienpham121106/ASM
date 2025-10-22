@@ -1,0 +1,525 @@
+/* === CÀI ĐẶT CHUNG & MÀU XANH CHỦ ĐẠO === */
+body {
+    /* Sử dụng font hệ thống hiện đại, dễ đọc hơn */
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+        Helvetica, Arial, sans-serif;
+    background-color: #f4f4f4; /* Nền xám nhạt */
+    color: #333; /* Màu chữ xám đậm */
+    margin: 0;
+    padding: 0;
+}
+
+button {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    background-color: #007bff; /* Màu xanh accent chính */
+    color: white;
+    font-weight: bold; /* Làm nổi bật chữ trên nút */
+    transition: background-color 0.3s;
+}
+
+button:hover {
+    background-color: #0056b3; /* Màu xanh đậm hơn khi hover */
+}
+
+/* === HEADER & MENU (NAV) === */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    background-color: #0d2c4b; /* Màu xanh navy đậm (thay cho màu đen) */
+    color: white;
+    position: relative;
+    z-index: 10;
+    /* Thêm bóng mờ tinh tế cho header */
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+header h1 {
+    margin: 0;
+}
+
+nav {
+    margin-left: auto; /* Đẩy menu sang bên phải */
+}
+
+nav ul {
+    list-style-type: none;
+    padding: 0;
+    display: flex;
+    position: relative;
+}
+
+nav li {
+    margin: 0 10px;
+    position: relative;
+}
+
+nav a {
+    text-decoration: none;
+    color: #ffffff;
+    transition: color 0.3s;
+    padding: 5px 0; /* Thêm chút padding cho dễ bấm */
+}
+
+nav a:hover {
+    color: #a9d4ff; /* Màu xanh nhạt khi hover */
+}
+
+/* Menu thả xuống */
+nav .dropdown {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background-color: #0d2c4b; /* Nền xanh navy giống header */
+    border-radius: 5px;
+    z-index: 10;
+    min-width: 150px; /* Đảm bảo menu con có độ rộng tối thiểu */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Thêm bóng cho menu con */
+}
+
+nav li:hover .dropdown {
+    display: block;
+}
+
+nav .dropdown li {
+    margin: 0;
+}
+
+nav .dropdown a {
+    color: white;
+    padding: 12px 15px; /* Tăng padding cho dễ bấm */
+    display: block;
+}
+
+nav .dropdown a:hover {
+    background-color: #007bff; /* Nền xanh accent khi hover */
+}
+
+/* === PHẦN THÂN TRANG (MAIN) === */
+main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+    /* Áp dụng cho trang chủ, sẽ bị trang admin ghi đè */
+    width: auto;
+    margin: 0;
+}
+
+.banner {
+    position: relative;
+    margin-bottom: 20px;
+    width: 100%;
+    z-index: 1;
+    /* THÊM MỚI: Thêm bóng đổ và bo góc cho cả khối banner */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    border-radius: 8px;
+    overflow: hidden; /* Đảm bảo ảnh bên trong cũng bị bo góc */
+}
+
+.banner-image {
+    width: 100%;
+    height: auto;
+    max-height: 400px; /* SỬA: Tăng chiều cao tối đa */
+    border-radius: 8px; /* Giữ bo góc cho ảnh */
+    transition: opacity 0.5s ease;
+    /* THÊM MỚI: Đảm bảo ảnh lấp đầy khung mà không bị méo */
+    object-fit: cover;
+    display: block; /* Loại bỏ khoảng trắng thừa có thể có bên dưới ảnh */
+}
+
+.thumbnails {
+    display: flex;
+    justify-content: center;
+    margin-top: 10px;
+    /* Nếu bạn muốn đặt thumbnail bên trong banner, 
+       bạn có thể dùng CSS position: absolute ở đây */
+}
+
+.thumbnail {
+    width: 60px;
+    height: 60px; /* SỬA: Đặt chiều cao cố định */
+    margin: 0 5px;
+    cursor: pointer;
+    border: 2px solid transparent;
+    border-radius: 5px;
+    transition: all 0.3s ease; /* SỬA: Chuyển đổi mượt mà hơn */
+    object-fit: cover; /* THÊM MỚI: Đảm bảo ảnh thumbnail đẹp */
+    opacity: 0.7; /* THÊM MỚI: Làm mờ các ảnh không được chọn */
+}
+
+.thumbnail:hover {
+    border-color: #007bff; /* Giữ nguyên */
+    opacity: 1; /* THÊM MỚI: Rõ nét khi di chuột qua */
+}
+
+/* THÊM MỚI: Kiểu cho thumbnail đang được chọn (cần JS để thêm/xóa class 'active') */
+.thumbnail.active {
+    border-color: #0d2c4b; /* Viền màu xanh đậm */
+    opacity: 1;
+    transform: scale(1.1); /* Phóng to nhẹ để báo hiệu */
+}
+
+/* Tiêu đề "Sản phẩm nổi bật" */
+.hot-items-title {
+    margin: 20px 0;
+    font-size: 24px;
+    color: #333;
+    text-align: center;
+    font-weight: bold;
+    width: 100%;
+}
+
+.fire-icon {
+    width: 24px;
+    height: auto;
+    vertical-align: middle;
+    margin-right: 8px;
+}
+
+/* === DANH SÁCH SẢN PHẨM === */
+#product-list {
+    flex-direction: row;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.product {
+    background-color: white;
+    border: 1px solid #e0e0e0; /* Viền xám nhạt hơn */
+    border-radius: 8px; /* Bo góc mềm mại hơn */
+    padding: 15px;
+    margin: 15px;
+    width: 220px; /* Tăng nhẹ độ rộng */
+    /* Bóng đổ tinh tế hơn */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease; /* Thêm transition cho shadow */
+}
+
+.product:hover {
+    transform: translateY(-5px); /* Hiệu ứng nhấc lên */
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1); /* Bóng đổ rõ hơn khi hover */
+}
+
+.product-image {
+    width: 100%;
+    height: 180px; /* Tăng chiều cao ảnh */
+    max-height: 180px;
+    object-fit: cover;
+    border-radius: 5px; /* Bo góc ảnh bên trong card */
+    margin-bottom: 10px; /* Khoảng cách giữa ảnh và text */
+}
+
+.description {
+    font-size: 14px;
+    color: #555;
+    margin: 10px 0;
+}
+
+.rating {
+    font-size: 16px;
+    margin: 5px 0;
+}
+
+.star {
+    cursor: pointer;
+    font-size: 20px;
+}
+
+/* === GIỎ HÀNG (CART) === */
+.cart {
+    display: none;
+    position: fixed;
+    top: 75px; /* Tăng khoảng cách với header */
+    right: 20px;
+    width: 320px; /* Tăng độ rộng */
+    border: 1px solid #e0e0e0;
+    background-color: white;
+    padding: 20px;
+    border-radius: 8px; /* Bo góc */
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15); /* Bóng đổ rõ nét cho popup */
+    z-index: 1000;
+}
+
+.cart.active {
+    display: block;
+}
+
+.cart h2 {
+    margin-top: 0;
+    color: #0d2c4b; /* Màu xanh đậm cho tiêu đề giỏ hàng */
+}
+
+.cart ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+.cart li {
+    margin: 5px 0;
+}
+
+.cart p {
+    font-weight: bold;
+}
+
+.cart-item {
+    display: flex;
+    align-items: center;
+    margin: 10px 0;
+}
+
+.cart-item-image {
+    width: 80px; /* Giảm nhẹ ảnh trong giỏ hàng */
+    height: 80px;
+    object-fit: cover;
+    margin-right: 10px;
+    border-radius: 5px;
+}
+
+.cart-item-details {
+    flex-grow: 1;
+}
+
+.cart-item-details h3 {
+    margin: 0;
+    font-size: 1rem;
+}
+
+.footer {
+    background-color: #343a40; /* Nền màu xám đậm */
+    color: #f8f9fa; /* Màu chữ sáng */
+    padding: 60px 0 0 0; /* Khoảng cách bên trong (trên, phải, dưới, trái) */
+    margin-top: 60px; /* Khoảng cách với nội dung bên trên */
+    text-align: left; /* Căn lề chữ sang trái */
+}
+
+.footer-content {
+    display: grid; /* Sử dụng CSS Grid để chia cột */
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); /* Tự động chia cột, mỗi cột tối thiểu 250px */
+    gap: 30px; /* Khoảng cách giữa các cột */
+    padding-bottom: 40px;
+}
+
+.footer-column h4 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+    color: #ffffff; /* Màu tiêu đề cột */
+    position: relative;
+}
+
+/* Đường gạch chân trang trí cho tiêu đề */
+.footer-column h4::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -8px;
+    height: 2px;
+    width: 50px;
+    background-color: #007bff; /* Màu xanh dương làm điểm nhấn */
+}
+
+.footer-column p {
+    font-size: 0.9rem;
+    color: #adb5bd; /* Màu chữ mô tả (xám nhạt) */
+    line-height: 1.7;
+}
+
+.footer-column ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-column ul li {
+    margin-bottom: 12px;
+}
+
+.footer-column ul li a {
+    color: #adb5bd;
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+}
+
+.footer-column ul li a:hover {
+    color: #ffffff; /* Đổi màu chữ khi di chuột */
+    padding-left: 5px; /* Dịch sang phải một chút khi di chuột */
+}
+
+/* --- Mạng xã hội --- */
+.social-links a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background-color: #495057;
+    color: #ffffff;
+    border-radius: 50%; /* Bo tròn thành hình tròn */
+    margin-right: 10px;
+    text-decoration: none;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+.social-links a:hover {
+    background-color: #007bff; /* Đổi màu nền khi di chuột */
+    transform: translateY(-3px); /* Hiệu ứng nhấc lên */
+}
+
+/* --- Form Đăng ký tin --- */
+.footer-column .newsletter-title {
+    margin-top: 30px;
+}
+
+.newsletter-form {
+    display: flex;
+    margin-top: 20px;
+}
+
+.newsletter-form input {
+    flex-grow: 1;
+    padding: 12px;
+    border: none;
+    border-radius: 5px 0 0 5px; /* Bo góc bên trái */
+    font-size: 0.9rem;
+}
+
+.newsletter-form button {
+    padding: 12px 15px;
+    border: none;
+    background-color: #007bff;
+    color: #ffffff;
+    cursor: pointer;
+    border-radius: 0 5px 5px 0; /* Bo góc bên phải */
+    transition: background-color 0.3s;
+}
+
+.newsletter-form button:hover {
+    background-color: #0056b3; /* Màu xanh đậm hơn khi di chuột */
+}
+
+/* --- Thanh Copyright --- */
+.footer-bottom {
+    background-color: #212529; /* Nền đậm hơn phần footer trên */
+    padding: 20px 0;
+    margin-top: 20px;
+    text-align: center;
+    border-top: 1px solid #495057; /* Đường kẻ phân cách */
+}
+
+.footer-bottom p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: #adb5bd;
+}
+
+/* === KHÁC === */
+.error-message {
+    color: #dc3545; /* Màu đỏ chuẩn */
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+#logout-button {
+    color: white;
+    text-decoration: none;
+    padding: 10px;
+    transition: color 0.3s;
+}
+
+#logout-button:hover {
+    color: #ffcc00; /* Giữ màu vàng cho logout để tạo điểm nhấn */
+}
+
+/* === TRANG ADMIN (GHI ĐÈ) === */
+
+/* Cần một class cha (ví dụ .admin-page) để phân biệt
+   nhưng nếu không có, chúng ta sẽ ghi đè main trực tiếp */
+main {
+    width: 90%;
+    margin: 30px auto;
+}
+
+.admin-form,
+.admin-list {
+    background: #fff;
+    padding: 20px;
+    border-radius: 8px; /* Đồng bộ bo góc */
+    margin-bottom: 30px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08); /* Đồng bộ bóng đổ */
+}
+
+.admin-form h2,
+.admin-list h2 {
+    color: #0d2c4b; /* Màu xanh đậm cho tiêu đề admin */
+}
+
+.admin-form form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px; /* Tăng khoảng cách */
+}
+
+.admin-form input,
+.admin-form textarea {
+    padding: 10px; /* Tăng padding cho dễ nhập */
+    font-size: 1rem;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+.admin-form button {
+    background-color: #007bff; /* Đã là màu xanh accent */
+    color: white;
+    border: none;
+    padding: 12px; /* Tăng padding */
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1rem;
+}
+
+.admin-form button:hover {
+    background-color: #0056b3;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    border-bottom: 1px solid #ddd;
+    padding: 12px; /* Tăng padding */
+    text-align: center;
+}
+
+th {
+    background-color: #007bff; /* Đã là màu xanh accent */
+    color: white;
+}
+
+.delete-btn {
+    background-color: #dc3545; /* Màu đỏ chuẩn (thay cho 'red') */
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.delete-btn:hover {
+    background-color: #c82333; /* Màu đỏ đậm hơn khi hover */
+}

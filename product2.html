@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cửa Hàng Online</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>TechParts</h1>
+        <nav>
+            <ul>
+                <li><a href="login.html">Đăng Nhập</a></li>
+                <li><a href="register.html">Đăng Ký</a></li>
+                <li><a href="giohang.html">Giỏ Hàng</a></li> <!-- Thêm liên kết đến trang giỏ hàng -->
+                <li><a href="#" id="logout-button">Đăng Xuất</a></li>
+                <li>
+                    <a href="index.html">Sản Phẩm</a> <!-- Thẻ chính cho menu thả xuống -->
+                    <ul class="dropdown"> <!-- Menu thả xuống -->
+                        <li><a href="product1.html">Chuột Máy tính</a></li>
+                        <li><a href="product2.html">Bàn Phím</a></li>
+            </ul>
+        </nav>
+    </header>
+    
+    <main id="product-list">
+        <div class="banner">
+            <img id="banner-image" src="banner1.png" alt="Banner" class="banner-image">
+            <div class="thumbnails">
+                <img src="banner1.png" alt="Thumbnail 1" class="thumbnail" onclick="changeBannerImage('banner.webp')">
+                <img src="banner2.png" alt="Thumbnail 2" class="thumbnail" onclick="changeBannerImage('banner2.png')">
+                <img src="banner3.png" alt="Thumbnail 3" class="thumbnail" onclick="changeBannerImage('banner3.webp')">
+            </div>
+        </div>
+        <h2 class="hot-items-title"><img src="fire.jpeg" alt="Bốc cháy" class="fire-icon"> Các mặt hàng hot<img src="fire.jpeg" alt="Bốc cháy" class="fire-icon"></h2> <!-- Thêm hình ảnh biểu tượng -->
+        <!-- Sản phẩm sẽ được thêm vào đây bằng JavaScript -->
+         
+    </main>
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                
+                <div class="footer-column">
+                    <h4>Về TechParts</h4>
+                    <p>Chuyên cung cấp linh kiện máy tính, PC, laptop chính hãng. Uy tín - Chất lượng - Giá tốt.</p>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Liên kết nhanh</h4>
+                    <ul>
+                        <li><a href="#">Trang chủ</a></li>
+                        <li><a href="#">Sản phẩm</a></li>
+                        <li><a href="#">Giới thiệu</a></li>
+                        <li><a href="#">Chính sách bảo hành</a></li>
+                        <li><a href="#">Điều khoản dịch vụ</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Thông tin liên hệ</h4>
+                    <ul>
+                        <li>Email: support@techparts.com</li>
+                        <li>Hotline: 1900 1234</li>
+                        <li>Địa chỉ: 123, đường ABC, Q.1, TP.HCM</li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Kết nối với chúng tôi</h4>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                        <a href="#" aria-label="Tiktok"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                    
+                    <h4 class="newsletter-title">Đăng ký nhận tin</h4>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Email của bạn" required>
+                        <button type="submit">Gửi</button>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <div class="container">
+                <p>&copy; 2025 TechParts. Mọi quyền được bảo lưu.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="product2.js"></script>
+</body>
+</html>

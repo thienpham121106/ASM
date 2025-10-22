@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản Trị - TechParts</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+    <style>
+        /* === CSS CƠ BẢN === */
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background-color: #f4f7f6; margin: 0; color: #333; }
+        main { width: 90%; max-width: 1400px; margin: 20px auto; }
+        header { padding: 20px; background: #0d2c4b; color: white; display: flex; justify-content: space-between; align-items: center; }
+        header h1 { margin: 0; font-size: 1.5rem; }
+        nav ul { list-style: none; padding: 0; margin: 0; display: flex; }
+        nav li { margin-left: 15px; }
+        nav a { color: white; text-decoration: none; font-weight: bold; }
+        /* Footer styles (từ code của bạn) */
+        footer { background: #333; color: white; padding: 20px 0 10px 0; }
+        .footer-content { display: flex; flex-wrap: wrap; justify-content: space-between; max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        .footer-column { flex: 1; min-width: 250px; margin: 15px; }
+        .footer-column h4 { margin-top: 0; border-bottom: 1px solid #555; padding-bottom: 10px; }
+        .footer-column ul { list-style: none; padding: 0; }
+        .footer-column li { margin-bottom: 8px; }
+        .footer-column a { color: #ccc; text-decoration: none; }
+        .footer-column a:hover { color: white; }
+        .social-links a { margin-right: 10px; color: white; font-size: 1.2rem; }
+        .newsletter-form { display: flex; margin-top: 10px; }
+        .newsletter-form input { flex: 1; padding: 8px; border: none; border-radius: 4px 0 0 4px; }
+        .newsletter-form button { padding: 8px 12px; border: none; background: #007bff; color: white; cursor: pointer; border-radius: 0 4px 4px 0; }
+        .footer-bottom { text-align: center; padding: 15px 0; margin-top: 15px; border-top: 1px solid #444; }
+        
+        /* === TABS === */
+        .admin-tabs { display: flex; border-bottom: 2px solid #ccc; margin-bottom: 20px; background: #fff; border-radius: 8px 8px 0 0; }
+        .admin-tab-button { padding: 12px 20px; cursor: pointer; background: transparent; border: none; font-size: 1rem; font-weight: 600; color: #555; }
+        .admin-tab-button.active { border-bottom: 3px solid #007bff; color: #007bff; }
+        .admin-tab-content { display: none; }
+        .admin-tab-content.active { display: block; }
+
+        /* === FORM & LIST (BẢNG) === */
+        .admin-section { background: #fff; padding: 25px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); margin-bottom: 25px; }
+        .admin-section h2 { border-bottom: 2px solid #f4f4f4; padding-bottom: 10px; margin-top: 0; }
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+        th, td { border: 1px solid #ddd; padding: 12px; text-align: left; vertical-align: middle; }
+        th { background: #f9f9f9; }
+        td img { max-width: 80px; height: auto; border-radius: 4px; }
+        form { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+        /* Đặt các trường input dài hơn */
+        form input[type="text"], form input[type="number"], form input[type="email"], 
+        form input[type="password"], form textarea, form select {
+            padding: 12px; border: 1px solid #ccc; border-radius: 4px; font-size: 1rem; width: 100%; box-sizing: border-box;
+        }
+        /* Cho phép một số trường chiếm 2 cột */
+        .full-width { grid-column: 1 / -1; }
+
+        button { cursor: pointer; padding: 12px 18px; border: none; border-radius: 4px; font-weight: bold; transition: background-color 0.2s; }
+        button[type="submit"] { background: #007bff; color: white; grid-column: 1 / -1; /* Nút submit dài */ }
+        button[type="submit"]:hover { background: #0056b3; }
+        .btn-delete { background: #dc3545; color: white; }
+        .btn-delete:hover { background: #c82333; }
+        .btn-edit { background: #ffc107; color: #212529; }
+        .btn-edit:hover { background: #e0a800; }
+        td .btn-delete, td .btn-edit, td select { margin-right: 5px; }
+
+        /* === THẺ THỐNG KÊ (MỚI) === */
+        .stats-cards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        .stat-card {
+            background: #fdfdfd;
+            border: 1px solid #e0e0e0;
+            border-left: 5px solid #007bff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        .stat-card h3 { margin-top: 0; color: #333; }
+        .stat-card p { font-size: 2rem; font-weight: 600; color: #007bff; margin: 10px 0 0 0; }
+        .stat-card:nth-child(2) { border-left-color: #28a745; } /* Màu khác */
+        .stat-card:nth-child(2) p { color: #28a745; }
+        .stat-card:nth-child(3) { border-left-color: #ffc107; } /* Màu khác */
+        .stat-card:nth-child(3) p { color: #ffc107; }
+
+        /* === MODAL CHỈNH SỬA === */
+        .modal {
+            display: none; position: fixed; z-index: 1001; left: 0; top: 0;
+            width: 100%; height: 100%;
+            overflow: auto; background-color: rgba(0,0,0,0.4);
+        }
+        .modal-content {
+            background-color: #fefefe;
+            margin: 10% auto; padding: 20px;
+            border: 1px solid #888;
+            width: 80%; max-width: 600px;
+            border-radius: 8px; box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+        .modal-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #ddd; padding-bottom: 10px; }
+        .modal-header h2 { margin: 0; }
+        .close-modal { color: #aaa; font-size: 28px; font-weight: bold; cursor: pointer; }
+        .close-modal:hover, .close-modal:focus { color: black; }
+        #edit-form { margin-top: 20px; display: block; /* Ghi đè grid */ }
+        #edit-form div { margin-bottom: 15px; }
+        #edit-form label { font-weight: 600; display: block; margin-bottom: 5px; }
+        #edit-form button[type="submit"] { width: 100%; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>TechParts Admin Panel</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Trang Chủ</a></li>
+                <li><a href="#" id="logout-admin">Đăng Xuất</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div class="admin-tabs">
+            <button class="admin-tab-button active" data-tab="products">Quản lý Sản phẩm</button>
+            <button class="admin-tab-button" data-tab="users">Quản lý Người dùng</button>
+            <button class="admin-tab-button" data-tab="orders">Quản lý Đơn hàng</button>
+            <button class="admin-tab-button" data-tab="stats">Thống kê</button>
+        </div>
+
+        <div id="tab-products" class="admin-tab-content active">
+            <section class="admin-section">
+                <h2>Thêm Sản Phẩm Mới</h2>
+                <form id="add-product-form">
+                    <input type="text" id="product-name" placeholder="Tên sản phẩm" required>
+                    <input type="number" id="product-price" placeholder="Giá (VNĐ)" required>
+                    <input type="text" id="product-image" placeholder="Link hình ảnh (hoặc tên file)" required>
+                    <input type="number" id="product-stock" placeholder="Số lượng tồn kho" required min="0" value="100">
+                    <input type="number" id="product-rating" min="1" max="5" step="0.1" value="5" placeholder="Đánh giá (1-5)" class="full-width">
+                    <textarea id="product-desc" placeholder="Mô tả" required rows="3" class="full-width"></textarea>
+                    <button type="submit">Thêm Sản Phẩm</button>
+                </form>
+            </section>
+
+            <section class="admin-section">
+                <h2>Danh Sách Sản Phẩm</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Tên</th>
+                            <th>Giá</th>
+                            <th>Hình Ảnh</th>
+                            <th>Đánh Giá</th>
+                            <th>Tồn Kho</th> <th>Thao Tác</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-product-list"></tbody>
+                </table>
+            </section>
+        </div>
+
+        <div id="tab-users" class="admin-tab-content">
+            <section class="admin-section">
+                <h2>Thêm Người Dùng Mới</h2>
+                <form id="add-user-form">
+                    <input type="text" id="user-username" placeholder="Tên đăng nhập" required>
+                    <input type="email" id="user-email" placeholder="Email" required>
+                    <input type="password" id="user-password" placeholder="Mật khẩu" required>
+                    <input type="text" id="user-role" placeholder="Vai trò (vd: Customer, Admin)" value="Customer">
+                    <button type="submit">Thêm Người Dùng</button>
+                </form>
+            </section>
+
+            <section class="admin-section">
+                <h2>Danh Sách Người Dùng</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Tên đăng nhập</th>
+                            <th>Email</th>
+                            <th>Vai trò</th>
+                            <th>Thao Tác</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-user-list"></tbody>
+                </table>
+            </section>
+        </div>
+
+        <div id="tab-orders" class="admin-tab-content">
+            <section class="admin-section">
+                <h2>Danh Sách Đơn Hàng</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID Đơn</th>
+                            <th>User ID</th>
+                            <th>Ngày Đặt</th>
+                            <th>Tổng Tiền</th>
+                            <th>Chi Tiết Đơn</th>
+                            <th>Trạng Thái</th>
+                            <th>Thao Tác</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-order-list"></tbody>
+                </table>
+            </section>
+        </div>
+
+        <div id="tab-stats" class="admin-tab-content">
+            <section class="admin-section" id="stats-summary">
+                <h2>Thống Kê Nhanh</h2>
+                <div class="stats-cards-container">
+                    <div class="stat-card">
+                        <h3>Tổng Doanh Thu</h3>
+                        <p id="stats-total-revenue">0 VNĐ</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Sản Phẩm Đã Bán</h3>
+                        <p id="stats-total-sold">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Tổng Số Đơn Hàng</h3>
+                        <p id="stats-total-orders">0</p>
+                    </div>
+                </div>
+            </section>
+            
+            <section class="admin-section">
+                <h2>Thống Kê Hàng Tồn Kho</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID Sản Phẩm</th>
+                            <th>Tên Sản Phẩm</th>
+                            <th>Tồn Kho Ban Đầu</th>
+                            <th>Đã Bán</th>
+                            <th>Tồn Kho Còn Lại</th>
+                        </tr>
+                    </thead>
+                    <tbody id="stats-inventory-list"></tbody>
+                </table>
+            </section>
+        </div>
+    </main>
+
+    <div id="edit-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="edit-modal-title">Chỉnh sửa</h2>
+                <span class="close-modal">&times;</span>
+            </div>
+            <form id="edit-form">
+                <div id="edit-field-1">
+                    <label id="edit-label-1">Trường 1</label>
+                    <input type="text" id="edit-input-1" required>
+                </div>
+                <div id="edit-field-2">
+                    <label id="edit-label-2">Trường 2</label>
+                    <input type="text" id="edit-input-2" required>
+                </div>
+                <div id="edit-field-3">
+                    <label id="edit-label-3">Trường 3</label>
+                    <input type="text" id="edit-input-3" required>
+                </div>
+                <div id="edit-field-4">
+                    <label id="edit-label-4">Trường 4</label>
+                    <textarea id="edit-input-4" rows="3"></textarea>
+                </div>
+                <div id="edit-field-5">
+                    <label id="edit-label-5">Trường 5</label>
+                    <input type="number" id="edit-input-5">
+                </div>
+                <div id="edit-field-6">
+                    <label id="edit-label-6">Trường 6</label>
+                    <input type="number" id="edit-input-6" min="0">
+                </div>
+                
+                <button type="submit">Lưu Thay Đổi</button>
+            </form>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h4>Về TechParts</h4>
+                    <p>Chuyên cung cấp linh kiện máy tính, PC, laptop chính hãng. Uy tín - Chất lượng - Giá tốt.</p>
+                </div>
+                <div class="footer-column">
+                    <h4>Liên kết nhanh</h4>
+                    <ul>
+                        <li><a href="#">Trang chủ</a></li>
+                        <li><a href="#">Sản phẩm</a></li>
+                        <li><a href="#">Giới thiệu</a></li>
+                        <li><a href="#">Chính sách bảo hành</a></li>
+                        <li><a href="#">Điều khoản dịch vụ</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Thông tin liên hệ</h4>
+                    <ul>
+                        <li>Email: support@techparts.com</li>
+                        <li>Hotline: 1900 1234</li>
+                        <li>Địa chỉ: 123, đường ABC, Q.1, TP.HCM</li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Kết nối với chúng tôi</h4>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                        <a href="#" aria-label="Tiktok"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                    <h4 class="newsletter-title">Đăng ký nhận tin</h4>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Email của bạn" required>
+                        <button type="submit">Gửi</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container">
+                <p>&copy; 2025 TechParts. Mọi quyền được bảo lưu.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="admin.js"></script>
+</body>
+</html>
